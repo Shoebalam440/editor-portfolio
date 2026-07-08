@@ -6,220 +6,486 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FIVEMINOR | Premium Creative Firm</title>
     <meta name="description"
-        content="FIVEMINOR is a premium creative firm with a community of elite video editors, developer, and animators. We craft polished, high-impact digital experiences.">
+        content="FIVEMINOR is a premium creative firm with a community of elite video editors, developers, and animators. We craft polished, high-impact digital experiences.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <div id="glow-cursor"></div>
     <div id="ambient-glow"></div>
+    <div id="ambient-glow-2"></div>
+
+    <!-- Floating particles -->
+    <canvas id="particle-canvas"></canvas>
 
     <header>
         <nav id="main-nav">
             <div class="logo">FIVEMINOR</div>
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#viral-videos">Viral Videos</a></li>
-                <li><a href="#our-clients">Our Clients</a></li>
-                <li><a href="#tools">Tools</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#our-clients">Clients</a></li>
+                <li><a href="#tools">Skills</a></li>
+
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
     <main>
+        <!-- ===== HERO ===== -->
         <section id="home" class="content-wrapper">
+            <div class="hero-orb orb-1"></div>
+            <div class="hero-orb orb-2"></div>
             <div class="hero-content">
-                <h1 class="fade-up">WHAT IS FIVEMINOR ?</h1>
-                <p class="fade-up delay-1">
+                <div class="hero-badge fade-up">✦ Premium Creative Firm</div>
+                <h1 class="fade-up delay-1">WHAT IS FIVEMINOR ?</h1>
+                <p class="fade-up delay-2">
                     <span class="strong">FIVEMINOR</span> is a premier creative powerhouse uniting an elite community of
-                    <span class="highlight">video editors</span>, <span class="highlight">developers</span>,
+                    <span class="highlight">video editors</span>, <span class="highlight">designers</span>,
                     and <span class="highlight">animators</span>. We transform raw vision into
                     polished digital masterpieces that
                     <span class="strong">command attention</span> and <span class="strong">drive impact</span>.
                 </p>
-                <div class="cta-group fade-up delay-2">
-                    <a href="#viral-videos" class="btn btn-primary">Get Started</a>
-                    <a href="#contact" class="btn btn-secondary">Contact</a>
+                <div class="cta-group fade-up delay-3">
+                    <a href="#work" class="btn btn-primary">See Our Work</a>
+
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
                 </div>
             </div>
             <div class="grid-overlay"></div>
+            <div class="scroll-hint">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
         </section>
 
-        <section id="viral-videos" class="content-wrapper">
-            <h2 class="section-title fade-up">ALL VIRAL VIDEOS MADE BY FIVEMINOR</h2>
-            <div class="video-grid fade-up delay-1">
-                <!-- Sorted Descending: 13.8M, 3.3M, 396K, 334K, 11.4K -->
-                <div class="video-card">
-                    <video loop muted playsinline class="video-preview">
-                        <source src="assets/videos/13.8 million.mp4" type="video/mp4">
-                    </video>
-                    <div class="views-tag">13.8 Million Views</div>
+        <!-- ===== WORK SHOWCASE (Tabbed) ===== -->
+        <section id="work" class="content-wrapper work-section">
+            <h2 class="section-title fade-up">OUR WORK</h2>
+            <p class="section-sub fade-up delay-1">Crafted across disciplines — every frame intentional.</p>
+
+            <!-- Tab Switcher -->
+            <div class="tab-switcher fade-up delay-2" id="work-tabs">
+                <button class="tab-btn active" data-tab="video-editing">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    Video Editing
+                </button>
+                <button class="tab-btn" data-tab="animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+                    Animation
+                </button>
+                <button class="tab-btn" data-tab="motion-graphics">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Motion Graphics
+                </button>
+            </div>
+
+            <!-- Tab: Video Editing -->
+            <div class="tab-content active" id="tab-video-editing">
+                <div class="video-grid">
+
+
+                    <div class="video-card">
+                        <video loop muted playsinline preload="metadata" class="video-preview">
+                            <source src="assets/videos/video-editing/396 k.mp4#t=3" type="video/mp4">
+                        </video>
+
+                    </div>
+                    <div class="video-card">
+                        <video loop muted playsinline preload="metadata" class="video-preview">
+                            <source src="assets/videos/video-editing/334k.mp4#t=3" type="video/mp4">
+                        </video>
+
+                    </div>
+                    <div class="video-card">
+                        <video loop muted playsinline preload="metadata" class="video-preview">
+                            <source src="assets/videos/video-editing/11.4k.mp4#t=3" type="video/mp4">
+                        </video>
+
+                    </div>
+                    <!-- More video-editing videos auto-load from JS -->
                 </div>
-                <div class="video-card">
-                    <video loop muted playsinline class="video-preview">
-                        <source src="assets/videos/3.3 million.mp4" type="video/mp4">
-                    </video>
-                    <div class="views-tag">3.3 Million Views</div>
+                <div id="more-video-editing"></div>
+            </div>
+
+            <!-- Tab: Animation -->
+            <div class="tab-content" id="tab-animation">
+                <div class="video-grid" id="animation-grid">
+                    <!-- Populated by JS from assets/videos/animation/ -->
                 </div>
-                <div class="video-card">
-                    <video loop muted playsinline class="video-preview">
-                        <source src="assets/videos/396 k.mp4" type="video/mp4">
-                    </video>
-                    <div class="views-tag">396K Views</div>
+                <div class="empty-tab-placeholder" id="animation-placeholder">
+                    <div class="placeholder-icon">🎞</div>
+                    <p>Animation reels coming soon.</p>
+                    <span>Drop videos into <code>assets/videos/animation/</code></span>
                 </div>
-                <div class="video-card">
-                    <video loop muted playsinline class="video-preview">
-                        <source src="assets/videos/334k.mp4" type="video/mp4">
-                    </video>
-                    <div class="views-tag">334K Views</div>
+            </div>
+
+            <!-- Tab: Graphic Design -->
+            <div class="tab-content" id="tab-motion-graphics">
+                <div class="video-grid" id="motion-graphics-grid">
+                    <!-- Populated by JS from assets/videos/motion-graphics/ -->
                 </div>
-                <div class="video-card">
-                    <video loop muted playsinline class="video-preview">
-                        <source src="assets/videos/11.4k.mp4" type="video/mp4">
-                    </video>
-                    <div class="views-tag">11.4K Views</div>
+                <div class="empty-tab-placeholder" id="motion-graphics-placeholder">
+                    <div class="placeholder-icon">🎬</div>
+                    <p>Motion graphics portfolio coming soon.</p>
+                    <span>Drop videos into <code>assets/videos/motion-graphics/</code></span>
                 </div>
             </div>
         </section>
 
+        <!-- ===== OUR CLIENTS ===== -->
         <section id="our-clients" class="content-wrapper">
-                <h2 class="section-title fade-up">Our Premium Clients</h2>
-                <div class="clients-container fade-up delay-1">
-                    <!-- Client 1: Crankit Automotive -->
-                    <div class="client-card">
-                        <h3 class="client-name">Crankit Automotive</h3>
-                        <p class="client-desc">
-                            A premier automotive customization agency based in Pune. We provide end-to-end creative
-                            support,
-                            including high-octane Instagram Reels, YouTube video production, bespoke thumbnail design,
-                            and comprehensive social media management.
-                        </p>
-                        <div class="client-socials">
-                            <a href="https://www.instagram.com/crankit_automotive/" target="_blank" class="social-link"
-                                title="Instagram">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-instagram">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                </svg>
-                            </a>
-                            <a href="https://www.youtube.com/@crankitautomotive" target="_blank" class="social-link"
-                                title="YouTube">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-youtube">
-                                    <path
-                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 2-2 69.44 69.44 0 0 1 15 0 2 2 0 0 1 2 2 24.12 24.12 0 0 1 0 10 2 2 0 0 1-2 2 69.44 69.44 0 0 1-15 0 2 2 0 0 1-2-2z" />
-                                    <polygon points="10 15 15 12 10 9 10 15" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+            <div class="section-header fade-up">
+                <h2 class="section-title">Our Premium Clients</h2>
+                <p class="section-sub">Brands and personalities we've elevated through creative storytelling.</p>
+            </div>
+            <div class="clients-container fade-up delay-1">
 
-                    <!-- Client 2: Minor Copy -->
-                    <div class="client-card">
-                        <h3 class="client-name">Minor Copy</h3>
-                        <p class="client-desc">
-                            A dynamic animation hub specializing in trend-driven, high-engagement visual content.
-                            We manage their digital presence, crafting viral animations that capture today's top trends
-                            with precision and creativity.
-                        </p>
-                        <div class="client-socials">
-                            <a href="https://www.instagram.com/minorcopy/" target="_blank" class="social-link"
-                                title="Instagram">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-instagram">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                </svg>
-                            </a>
-                        </div>
+                <!-- #1 — Khidmat Tours & Travels: 45.1K -->
+                <div class="client-card" data-category="Travel">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/khidmat.png" alt="Khidmat Tours and Travels" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #d97706; display:none;">KT</div>
                     </div>
-
-                    <!-- Client 3: Fiveminor -->
-                    <div class="client-card">
-                        <h3 class="client-name">Fiveminor</h3>
-                        <p class="client-desc">
-                            Our flagship creative platform dedicated to reimagining cinematic culture.
-                            We produce high-impact viral edits and innovative visual storytelling that redefines
-                            the aesthetic experience for a global audience.
-                        </p>
-                        <div class="client-socials">
-                            <a href="https://www.instagram.com/fiveminor/" target="_blank" class="social-link"
-                                title="Instagram">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-instagram">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                </svg>
-                            </a>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Khidmat Tours &amp; Travels</h3>
+                                <span class="client-badge travel">Travel</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/khidmattoursandtravels/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">A trusted Hajj, Umrah &amp; Ziyarat travel agency from Nagpur with 45.1K Instagram followers and 41K+ pilgrims served across 5+ years. We create immersive travel content and manage their entire digital brand identity.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">45.1K</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">1,198</span> Posts</div>
+                            <div class="stat-chip"><span class="stat-num">41K+</span> Pilgrims</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Travel Content</span>
+                            <span class="service-chip">Reels</span>
+                            <span class="service-chip">Brand Identity</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- #2 — Crankit Automotive: 24.1K -->
+                <div class="client-card" data-category="Automotive">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/crankit.png" alt="Crankit Automotive" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #ff6b35; display:none;">CA</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Crankit Automotive</h3>
+                                <span class="client-badge automotive">Automotive</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/crankit_automotive/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                                <a href="https://www.youtube.com/@crankitautomotive" target="_blank" class="social-link" title="YouTube">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 2-2 69.44 69.44 0 0 1 15 0 2 2 0 0 1 2 2 24.12 24.12 0 0 1 0 10 2 2 0 0 1-2 2 69.44 69.44 0 0 1-15 0 2 2 0 0 1-2-2z"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">A premier automotive customization agency based in Pune specializing in Ceramic &amp; PPF Coating. We provide end-to-end creative support including high-octane Instagram Reels, YouTube video production, bespoke thumbnail design, and comprehensive social media management.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">24.1K</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">2,431</span> Posts</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Reels</span>
+                            <span class="service-chip">YouTube</span>
+                            <span class="service-chip">Thumbnails</span>
+                            <span class="service-chip">Social Media</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #3 — Ashfaque Abdali: 23.7K -->
+                <div class="client-card" data-category="Political">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/ashfaque_abdali.png" alt="Ashfaque Abdali" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #059669; display:none;">AA</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Ashfaque Abdali</h3>
+                                <span class="client-badge political">Politician</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/ashfaque_abdali/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                                <a href="https://youtube.com/@ashfaqueabdali" target="_blank" class="social-link" title="YouTube">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 2-2 69.44 69.44 0 0 1 15 0 2 2 0 0 1 2 2 24.12 24.12 0 0 1 0 10 2 2 0 0 1-2 2 69.44 69.44 0 0 1-15 0 2 2 0 0 1-2-2z"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">MR. ASHFAQUE ABDALI — Samaj Sevak &amp; Politician with 23.7K Instagram followers. A community leader championing Unity, Humanity &amp; Respect. We produce impactful political content that resonates with the people.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">23.7K</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">649</span> Posts</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Political Reels</span>
+                            <span class="service-chip">YouTube</span>
+                            <span class="service-chip">Campaign Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #4 — Babu Khan: 18.2K -->
+                <div class="client-card" data-category="Political">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/babu_khan.png" alt="Babu Khan" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #dc2626; display:none;">BK</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Babu Khan</h3>
+                                <span class="client-badge political">Samajik Karykarta</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/babu_khan8669/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">Babu Khan — Samajik Karykarta &amp; social activist from Nagpur with 18.2K Instagram followers. Associated with Nagpur Justice Group, advocating for community harmony and constitutional values. We craft his digital voice and social presence.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">18.2K</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">1,087</span> Posts</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Social Content</span>
+                            <span class="service-chip">Reels</span>
+                            <span class="service-chip">Campaign</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #5 — Minor Copy: 1,635 -->
+                <div class="client-card" data-category="Animation">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/minorcopy.png" alt="Minor Copy" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #00c2ff; display:none;">MC</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Minor Copy</h3>
+                                <span class="client-badge animation">Illustrator</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/minorcopy/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                                <a href="https://youtube.com/@minorcopy" target="_blank" class="social-link" title="YouTube">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 2-2 69.44 69.44 0 0 1 15 0 2 2 0 0 1 2 2 24.12 24.12 0 0 1 0 10 2 2 0 0 1-2 2 69.44 69.44 0 0 1-15 0 2 2 0 0 1-2-2z"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">Minor Copy | Illustrator — "minor animations major impact." A dynamic animation hub bringing childhood nostalgia back through high-engagement visual content. We craft viral animations that capture today's top trends with precision and creativity.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">1,635</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">22</span> Posts</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Animation</span>
+                            <span class="service-chip">Illustration</span>
+                            <span class="service-chip">YouTube</span>
+                            <span class="service-chip">Viral Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #6 — Fiveminor: 461 -->
+                <div class="client-card" data-category="Cinematic">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/fiveminor.png" alt="Fiveminor" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #7c3aed; display:none;">FM</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Fiveminor</h3>
+                                <span class="client-badge cinematic">Cinematic</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/fiveminor/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">Our flagship creative platform dedicated to reimagining cinematic culture. We produce high-impact viral edits and innovative visual storytelling that redefines the aesthetic experience for a global audience.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">461</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">19</span> Posts</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Cinematic Edits</span>
+                            <span class="service-chip">Visual Story</span>
+                            <span class="service-chip">Viral Edits</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #7 — Devronic Technologies: 342 -->
+                <div class="client-card" data-category="Tech">
+                    <div class="client-avatar-wrap">
+                        <img src="assets/clients/devronic.png" alt="Devronic Technologies" class="client-avatar photo-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="client-avatar initials-avatar" style="--av-color: #6366f1; display:none;">DT</div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-top">
+                            <div>
+                                <h3 class="client-name">Devronic Technologies</h3>
+                                <span class="client-badge tech">Software</span>
+                            </div>
+                            <div class="client-socials">
+                                <a href="https://www.instagram.com/devronic.tech/" target="_blank" class="social-link" title="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                                <a href="https://devronic.com" target="_blank" class="social-link" title="Website">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="client-desc">A cutting-edge IT solutions company from Nagpur helping Indian startups scale digitally. Specializes in Web, App, AI/ML, SaaS &amp; CRM solutions with 22+ projects delivered. We handle their visual content and creative strategy.</p>
+                        <div class="client-stats">
+                            <div class="stat-chip"><span class="stat-num">342</span> Followers</div>
+                            <div class="stat-chip"><span class="stat-num">47</span> Posts</div>
+                            <div class="stat-chip"><span class="stat-num">22+</span> Projects</div>
+                        </div>
+                        <div class="client-services">
+                            <span class="service-chip">Brand Content</span>
+                            <span class="service-chip">Social Media</span>
+                            <span class="service-chip">Design</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </section>
 
-    <section id="tools" class="content-wrapper">
-        <h2 class="section-title fade-up">Our Workflow Stack</h2>
-        <div class="tools-grid fade-up delay-1">
-            <div class="tool-card" style="--brand-glow: rgba(0, 196, 255, 0.4)">
-                <img src="assets/logos/capcut.png" alt="CapCut Logo" class="tool-logo">
-                <span class="tool-name">CapCut</span>
-            </div>
-            <div class="tool-card" style="--brand-glow: rgba(0, 196, 204, 0.4)">
-                <img src="assets/logos/canva.png" alt="Canva Logo" class="tool-logo">
-                <span class="tool-name">Canva</span>
-            </div>
-            <div class="tool-card" style="--brand-glow: rgba(16, 43, 65, 0.4)">
-                <img src="assets/logos/davinci.png" alt="DaVinci Resolve Logo" class="tool-logo">
-                <span class="tool-name">DaVinci Resolve</span>
-            </div>
-            <div class="tool-card" style="--brand-glow: rgba(240, 80, 35, 0.4)">
-                <img src="assets/logos/moho.png" alt="Moho 14 Logo" class="tool-logo">
-                <span class="tool-name">Moho 14</span>
-            </div>
-            <div class="tool-card" style="--brand-glow: rgba(245, 121, 42, 0.4)">
-                <img src="assets/logos/blender.png" alt="Blender Logo" class="tool-logo">
-                <span class="tool-name">Blender</span>
-            </div>
-        </div>
-    </section>
+        <!-- ===== SKILLS & WORKFLOW ===== -->
+        <section id="tools" class="content-wrapper tools-section">
+            <h2 class="section-title fade-up">SKILLS &amp; WORKFLOW</h2>
+            <p class="section-sub fade-up delay-1">Three disciplines. One seamless creative process.</p>
 
-    <section id="contact" class="content-wrapper">
-        <h2 class="section-title fade-up">Let's Create Together</h2>
-        <div class="contact-card fade-up delay-1">
-            <p class="contact-text">
-                Ready to transform your visual storytelling? We're currently accepting new projects and collaborations.
-            </p>
-            <div class="contact-cta">
-                <a href="mailto:shoebalam440@gmail.com" class="btn btn-primary">Send an Email</a>
+            <div class="disciplines-grid fade-up delay-2">
+
+                <!-- Video Editing -->
+                <div class="discipline-card" data-discipline="video">
+                    <div class="discipline-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    </div>
+                    <h3 class="discipline-title">Video Editing</h3>
+                    <p class="discipline-desc">High-impact cuts, color grading, and cinematic storytelling that drives millions of views.</p>
+                    <div class="tools-list">
+                        <div class="tool-item">
+                            <img src="assets/logos/aftereffects.png" alt="After Effects" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>After Effects</span>
+                        </div>
+                        <div class="tool-item">
+                            <img src="assets/logos/capcut.png" alt="CapCut" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>CapCut</span>
+                        </div>
+                        <div class="tool-item">
+                            <img src="assets/logos/davinci.png" alt="DaVinci Resolve" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>DaVinci Resolve</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="discipline-card" data-discipline="design">
+                    <div class="discipline-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                    </div>
+                    <h3 class="discipline-title">Motion Graphics</h3>
+                    <p class="discipline-desc">Dynamic motion graphics, kinetic typography, and visual effects that bring ideas to life on screen.</p>
+                    <div class="tools-list">
+                        <div class="tool-item">
+                            <img src="assets/logos/aftereffects.png" alt="After Effects" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>After Effects</span>
+                        </div>
+                        <div class="tool-item">
+                            <img src="assets/logos/illustrator.png" alt="Adobe Illustrator" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>Adobe Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animation -->
+                <div class="discipline-card" data-discipline="animation">
+                    <div class="discipline-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M2 12h20"/></svg>
+                    </div>
+                    <h3 class="discipline-title">Animation</h3>
+                    <p class="discipline-desc">Frame-perfect 2D and 3D animations that bring characters, brands, and ideas to life.</p>
+                    <div class="tools-list">
+                        <div class="tool-item">
+                            <img src="assets/logos/blender.png" alt="Blender" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>Blender</span>
+                        </div>
+                        <div class="tool-item">
+                            <img src="assets/logos/moho.png" alt="Moho 14" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>Moho 14</span>
+                        </div>
+                        <div class="tool-item">
+                            <img src="assets/logos/aftereffects.png" alt="After Effects" class="tool-chip-logo" onerror="this.style.display='none'">
+                            <span>After Effects</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-            <div class="contact-socials">
-                <a href="https://www.instagram.com/fiveminor/" target="_blank" class="social-link" title="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-instagram">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                    </svg>
-                    <span>Instagram</span>
-                </a>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="content-wrapper">
+            <h2 class="section-title fade-up">Let's Create Together</h2>
+            <div class="contact-card fade-up delay-1">
+                <p class="contact-text">
+                    Ready to transform your visual storytelling? We're currently accepting new projects and collaborations.
+                </p>
+                <div class="contact-cta">
+                    <a href="mailto:shoebalam440@gmail.com" class="btn btn-primary">Send an Email</a>
+                </div>
+                <div class="contact-socials">
+                    <a href="https://www.instagram.com/fiveminor/" target="_blank" class="social-link" title="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-instagram">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+                <div class="contact-numbers" style="margin-top: 2rem; opacity: 0.8; font-size: 0.95rem;">
+                    <p>Contact: +91 8857091578 | +91 7743903875</p>
+                </div>
             </div>
-            <div class="contact-numbers" style="margin-top: 2rem; opacity: 0.8; font-size: 0.95rem;">
-                <p>Contact: +91 8857091578 | +91 7743903875</p>
-            </div>
-        </div>
-    </section>
+        </section>
     </main>
 
     <footer>
