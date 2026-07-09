@@ -189,16 +189,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ─────────────────────────────────────────────
     // VIDEO EDITING TAB (extra)  →  assets/videos/video-editing/
-    // The 5 original viral videos are hardcoded in HTML with their
-    // view counts. Add MORE videos here — they'll be appended after.
+    // Add filenames here to display them in the grid.
     // ─────────────────────────────────────────────
     const moreVideoEditingVideos = [
-        'EP-1.mp4',
-        'EP-2.mp4',
         '1.mp4',
-        '9E Reel-2.mp4',
-        '9E Reel-3.mp4',
-        '9E CUSTOMER REVIEW.mp4',
+        '3.mp4',
+        '4.mp4',
+        '5.mp4',
+        '6.mp4',
+        '7.mp4',
+        '8.mp4',
+        '9.mp4'
     ];
 
     const extraVideoGrid = document.getElementById('more-video-editing');
