@@ -194,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ─────────────────────────────────────────────
     const moreVideoEditingVideos = [
         'EP-1.mp4',
+        'EP-2.mp4',
         '1.mp4',
         '9E Reel-2.mp4',
         '9E Reel-3.mp4',
